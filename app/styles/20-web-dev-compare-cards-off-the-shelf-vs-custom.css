@@ -1,0 +1,295 @@
+/* ─── Web dev — compare cards (off-the-shelf vs custom) ─── */
+.webdev-compare-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 1.5rem;
+  padding: 2rem 2.25rem;
+  border: 1px solid transparent;
+  transition:
+    transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.42s ease,
+    border-color 0.38s ease,
+    background 0.42s ease;
+  will-change: transform;
+}
+@media (min-width: 640px) {
+  .webdev-compare-card {
+    padding: 2.25rem 2.5rem;
+  }
+}
+.webdev-compare-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.42s ease;
+  pointer-events: none;
+}
+.webdev-compare-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -85%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 15%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 85%
+  );
+  transform: skewX(-16deg);
+  transition: left 0.7s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.webdev-compare-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 22px 44px -16px rgba(27, 29, 30, 0.13);
+}
+.webdev-compare-card:hover::after {
+  left: 145%;
+}
+
+.webdev-compare-card--shelf {
+  border-color: rgba(249, 115, 22, 0.32);
+  background: linear-gradient(155deg, #fffaf5 0%, #ffffff 52%, #fafafa 100%);
+}
+.webdev-compare-card--shelf::before {
+  background: radial-gradient(ellipse 90% 80% at 0% 0%, rgba(253, 186, 116, 0.32), transparent 62%);
+}
+.webdev-compare-card--shelf:hover {
+  border-color: rgba(249, 115, 22, 0.52);
+  background: linear-gradient(155deg, #fff7ed 0%, #fffaf5 48%, #ffffff 100%);
+}
+.webdev-compare-card--shelf:hover::before {
+  opacity: 1;
+}
+
+.webdev-compare-card--custom {
+  border-color: rgba(96, 165, 250, 0.3);
+  background:
+    radial-gradient(ellipse 72% 95% at 0% 45%, rgba(191, 219, 254, 0.38) 0%, transparent 58%),
+    radial-gradient(ellipse 72% 95% at 100% 55%, rgba(253, 232, 200, 0.32) 0%, transparent 58%),
+    #ffffff;
+}
+.webdev-compare-card--custom::before {
+  background: radial-gradient(ellipse 85% 75% at 100% 100%, rgba(253, 186, 116, 0.22), transparent 65%);
+}
+.webdev-compare-card--custom:hover {
+  border-color: rgba(59, 130, 246, 0.48);
+  background:
+    radial-gradient(ellipse 78% 100% at 0% 50%, rgba(191, 219, 254, 0.58) 0%, transparent 62%),
+    radial-gradient(ellipse 78% 100% at 100% 50%, rgba(253, 232, 200, 0.48) 0%, transparent 62%),
+    #fefefe;
+}
+.webdev-compare-card--custom:hover::before {
+  opacity: 1;
+}
+
+.webdev-compare-card__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.webdev-compare-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  margin-bottom: 1.35rem;
+  transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+.webdev-compare-card__badge--shelf {
+  color: #c2410c;
+  background: rgba(255, 237, 213, 0.75);
+  border-color: rgba(249, 115, 22, 0.35);
+}
+.webdev-compare-card--shelf:hover .webdev-compare-card__badge--shelf {
+  background: rgba(254, 215, 170, 0.8);
+  border-color: rgba(249, 115, 22, 0.5);
+  color: #9a3412;
+}
+.webdev-compare-card__badge--custom {
+  color: #1d4ed8;
+  background: rgba(219, 234, 254, 0.75);
+  border-color: rgba(96, 165, 250, 0.38);
+}
+.webdev-compare-card--custom:hover .webdev-compare-card__badge--custom {
+  background: rgba(191, 219, 254, 0.85);
+  border-color: rgba(59, 130, 246, 0.45);
+  color: #1e40af;
+}
+
+.webdev-compare-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.webdev-compare-card__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: #4b5563;
+  opacity: 0;
+  transform: translateX(14px);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+}
+@media (min-width: 640px) {
+  .webdev-compare-card__item {
+    font-size: 1rem;
+  }
+}
+.webdev-compare-card:hover .webdev-compare-card__item {
+  transform: translateX(5px);
+}
+.webdev-compare-card--shelf:hover .webdev-compare-card__item {
+  color: #374151;
+}
+.webdev-compare-card__icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: 0.15rem;
+  border-radius: 999px;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+}
+.webdev-compare-card:hover .webdev-compare-card__icon {
+  transform: scale(1.08);
+}
+.webdev-compare-card__icon--shelf {
+  color: #f97316;
+  background: rgba(255, 237, 213, 0.95);
+}
+.webdev-compare-card--shelf:hover .webdev-compare-card__icon--shelf {
+  background: rgba(254, 215, 170, 0.95);
+}
+
+.webdev-compare-card--enter-second {
+  transition-delay: 0.35s;
+}
+
+.sr-from-left.visible .webdev-compare-card__desc {
+  animation: webdevCompareBodyIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+}
+
+.sr-from-right.visible .webdev-compare-card__item {
+  animation: webdevCompareItemIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(0.45s + var(--item-delay, 0s));
+}
+
+.sr-from-left.visible .webdev-compare-card__tag {
+  animation: webdevCompareTagIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(0.5s + var(--tag-delay, 0s));
+}
+
+@keyframes webdevCompareBodyIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes webdevCompareItemIn {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes webdevCompareTagIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.webdev-compare-card__desc {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: #444;
+  margin-bottom: 1.35rem;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: color 0.3s ease;
+}
+@media (min-width: 640px) {
+  .webdev-compare-card__desc {
+    font-size: 1.0625rem;
+  }
+}
+.webdev-compare-card--custom:hover .webdev-compare-card__desc {
+  color: #1f2937;
+}
+
+.webdev-compare-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.webdev-compare-card__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #374151;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(147, 197, 253, 0.45);
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+.webdev-compare-card:hover .webdev-compare-card__tag {
+  transform: translateY(-2px);
+}
+.webdev-compare-card--custom:hover .webdev-compare-card__tag {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(59, 130, 246, 0.45);
+  color: #1e3a8a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .webdev-compare-card--enter-second {
+    transition-delay: 0s;
+  }
+
+  .webdev-compare-card__desc,
+  .webdev-compare-card__item,
+  .webdev-compare-card__tag {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

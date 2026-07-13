@@ -1,0 +1,115 @@
+/* ─── Hero outline title (SERVICES-style hollow text) ─── */
+.hero-outline-text {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.12;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.hero-outline-line {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  color: transparent;
+  -webkit-text-stroke: 3px #f97316;
+  paint-order: stroke fill;
+  letter-spacing: 0.1em;
+}
+
+.hero-outline-line--inline {
+  display: inline-block;
+}
+
+.hero-outline-word {
+  opacity: 0;
+  animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.webdev-hero .hero-outline-text {
+  filter:
+    drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 32px rgba(249, 115, 22, 0.42));
+}
+
+.webdev-hero .hero-outline-text--pillar {
+  filter:
+    drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 32px rgba(56, 189, 248, 0.38));
+}
+
+.webdev-hero .hero-outline-line {
+  color: transparent;
+  -webkit-text-stroke: 3px #f97316;
+  paint-order: stroke fill;
+}
+
+.webdev-hero .hero-outline-line--reveal {
+  color: unset;
+  -webkit-text-stroke: unset;
+  paint-order: unset;
+}
+
+.hero-wave-letter {
+  vertical-align: top;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.webdev-hero__tagline {
+  font-family: Inter, sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2.6vw, 2rem);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: #ffffff;
+  white-space: pre-line;
+}
+
+.webdev-hero__desc {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.webdev-hero .nav-cta-btn {
+  background: linear-gradient(to bottom, #fbbf24, #f97316, #ea580c);
+  box-shadow: 0 4px 20px rgba(249, 115, 22, 0.35);
+  transition: filter 0.3s ease, box-shadow 0.3s ease;
+}
+
+.webdev-hero .nav-cta-btn:hover {
+  background: linear-gradient(to bottom, #fbbf24, #f97316, #ea580c);
+  filter: none;
+}
+
+.webdev-hero .nav-cta-btn--blue {
+  background: linear-gradient(to bottom, #38bdf8, #3b82f6, #1d4ed8);
+  box-shadow: 0 4px 20px rgba(29, 78, 216, 0.35);
+  --nav-cta-h: 3.5rem;
+  --nav-cta-icon: 2.25rem;
+  --nav-cta-pad: 1.25rem;
+}
+
+.webdev-hero .nav-cta-btn--blue .nav-cta-btn__label {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.webdev-hero .nav-cta-btn--blue:hover {
+  background: linear-gradient(to bottom, #38bdf8, #3b82f6, #1d4ed8);
+  filter: brightness(1.05);
+  box-shadow: 0 6px 24px rgba(29, 78, 216, 0.45);
+}
+
+.pillar-cta-btn {
+  background: linear-gradient(to bottom, #38bdf8, #3b82f6, #1d4ed8);
+  box-shadow: 0 4px 16px rgba(29, 78, 216, 0.3);
+  transition: filter 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pillar-cta-btn:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 6px 22px rgba(29, 78, 216, 0.4);
+}

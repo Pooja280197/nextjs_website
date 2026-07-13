@@ -1,0 +1,5 @@
+/* ─── Button hover ─── */
+.btn-pill {
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.btn-pill:hover { transform: scale(1.03); }

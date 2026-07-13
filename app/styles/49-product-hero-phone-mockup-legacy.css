@@ -1,0 +1,174 @@
+/* ─── Product hero phone mockup (legacy) ─── */
+.cleanplan-phone {
+  width: min(100%, 17.5rem);
+}
+
+.cleanplan-phone__frame {
+  border-radius: 2rem;
+  background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+  padding: 0.45rem;
+  box-shadow: 0 24px 48px -24px rgba(15, 23, 42, 0.45);
+}
+
+.cleanplan-phone__screen {
+  border-radius: 1.55rem;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.cleanplan-phone__notch {
+  height: 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+}
+
+.cleanplan-phone__notch-bar {
+  width: 4.5rem;
+  height: 1rem;
+  border-radius: 999px;
+  background: #0f172a;
+}
+
+.cleanplan-phone__viewport {
+
+  position: relative;
+  height: 27.5rem;
+  overflow: hidden;
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+}
+
+.cleanplan-phone__viewport::before,
+.cleanplan-phone__viewport::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.75rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cleanplan-phone__viewport::before {
+  top: 0;
+  background: linear-gradient(180deg, rgba(239, 246, 255, 0.95), rgba(239, 246, 255, 0));
+}
+
+.cleanplan-phone__viewport::after {
+  bottom: 0;
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0));
+}
+
+.cleanplan-phone__scroll {
+  display: flex;
+  flex-direction: column;
+  animation: cleanplan-phone-scroll 22s linear infinite;
+  will-change: transform;
+}
+
+.cleanplan-phone__panel {
+  padding: 0.75rem 0.75rem 1rem;
+}
+
+.cleanplan-phone__badge {
+  position: absolute;
+  right: -1.25rem;
+  bottom: -1.25rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 16px 32px -18px rgba(15, 23, 42, 0.28);
+}
+
+@keyframes cleanplan-phone-scroll {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cleanplan-phone__scroll {
+    animation: none;
+  }
+}
+
+.cleanplan-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cleanplan-hero-bg__base {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 40%, rgba(255, 255, 255, 0.55), transparent 58%),
+    linear-gradient(135deg, #eef0f5 0%, #e9ecf2 42%, #e6e9f0 100%);
+}
+
+.cleanplan-hero-bg__art {
+  position: absolute;
+  top: 50%;
+  right: -4%;
+  width: min(72vw, 920px);
+  height: auto;
+  transform: translateY(-50%);
+  opacity: 0.98;
+}
+
+.cleanplan-hero-bg__glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.cleanplan-hero-bg__glow--a {
+  top: 8%;
+  right: 8%;
+  width: 28rem;
+  height: 28rem;
+  background: rgba(167, 139, 250, 0.22);
+}
+
+.cleanplan-hero-bg__glow--b {
+  bottom: 10%;
+  right: 22%;
+  width: 20rem;
+  height: 20rem;
+  background: rgba(147, 197, 253, 0.2);
+}
+
+@media (max-width: 1023px) {
+  .cleanplan-hero-bg__art {
+    right: -18%;
+    width: min(95vw, 720px);
+    opacity: 0.72;
+  }
+}
+
+@media (max-width: 639px) {
+  .cleanplan-hero-bg__art {
+    right: -35%;
+    top: 58%;
+    width: 120vw;
+    opacity: 0.55;
+  }
+
+  .cleanplan-hero-bg__glow--a {
+    width: 16rem;
+    height: 16rem;
+    right: -4%;
+  }
+
+  .cleanplan-hero-bg__glow--b {
+    display: none;
+  }
+}

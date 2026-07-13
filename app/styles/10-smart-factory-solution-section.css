@@ -1,0 +1,211 @@
+/* ─── Smart Factory solution section ─── */
+.sf-solution {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 45%, #f1f5f9 100%);
+}
+
+.sf-solution__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+  padding: 0.38rem 0.9rem;
+  border: 1px solid rgba(16, 185, 129, 0.22);
+  border-radius: 999px;
+  background: rgba(236, 253, 245, 0.92);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #047857;
+}
+
+.sf-solution__eyebrow::before {
+  content: '';
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16);
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+.sf-solution__head {
+  text-align: center;
+}
+
+.sf-solution__stack-card {
+  animation: sf-solution-card-float 6s ease-in-out infinite;
+}
+
+@keyframes sf-solution-card-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.sf-solution__stack-axis {
+  animation: sf-solution-axis-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes sf-solution-axis-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.sf-solution__title {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+}
+
+.sf-solution__status {
+  animation: sf-solution-status 2.4s ease-in-out infinite;
+}
+
+@keyframes sf-solution-status {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+}
+
+.sf-solution__layer {
+  width: var(--layer-width, 100%);
+  opacity: 0;
+  transform: translateX(-1.25rem);
+  animation: sf-solution-layer-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sf-solution__layer-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.sf-solution__layer-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(16, 185, 129, 0.12) 50%, transparent 100%);
+  transform: translateX(-120%);
+  animation: sf-solution-layer-shine 3.2s ease-in-out infinite;
+}
+
+.sf-solution__layer:nth-child(1) .sf-solution__layer-bar::after {
+  animation-delay: 0s;
+}
+
+.sf-solution__layer:nth-child(2) .sf-solution__layer-bar::after {
+  animation-delay: 0.4s;
+}
+
+.sf-solution__layer:nth-child(3) .sf-solution__layer-bar::after {
+  animation-delay: 0.8s;
+}
+
+.sf-solution__layer:nth-child(4) .sf-solution__layer-bar::after {
+  animation-delay: 1.2s;
+}
+
+@keyframes sf-solution-layer-in {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes sf-solution-layer-shine {
+  0%,
+  100% {
+    transform: translateX(-120%);
+  }
+  50% {
+    transform: translateX(120%);
+  }
+}
+
+.sf-solution__arrow {
+  animation: sf-solution-arrow 1.8s ease-in-out infinite;
+}
+
+@keyframes sf-solution-arrow {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+
+.sf-solution__pipeline-rail {
+  background: linear-gradient(180deg, #3b82f6 0%, #8b5cf6 45%, #10b981 100%);
+  transform-origin: top center;
+  transform: scaleY(0);
+  animation: sf-solution-rail-grow 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+}
+
+@keyframes sf-solution-rail-grow {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.sf-solution__node-dot {
+  animation: sf-solution-dot-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sf-solution__pipeline article:nth-child(1) .sf-solution__node-dot {
+  animation-delay: 0.55s;
+}
+
+.sf-solution__pipeline article:nth-child(2) .sf-solution__node-dot {
+  animation-delay: 0.7s;
+}
+
+.sf-solution__pipeline article:nth-child(3) .sf-solution__node-dot {
+  animation-delay: 0.85s;
+}
+
+@keyframes sf-solution-dot-pop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-solution__layer,
+  .sf-solution__layer-bar::after,
+  .sf-solution__arrow,
+  .sf-solution__pipeline-rail,
+  .sf-solution__node-dot,
+  .sf-solution__status,
+  .sf-solution__stack-card,
+  .sf-solution__stack-axis {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

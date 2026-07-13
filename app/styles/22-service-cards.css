@@ -1,0 +1,96 @@
+/* ─── Service cards ─── */
+.service-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 20% 0%, rgba(255,255,255,0.35) 0%, transparent 55%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.service-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 45%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+.service-card:hover {
+  transform: translateY(-5px) scale(1.015);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+}
+.service-card:hover::before { opacity: 0.6; }
+.service-card:hover::after { left: 140%; }
+
+.service-card__icon {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.service-card:hover .service-card__icon {
+  transform: scale(1.08) rotate(-3deg) translateY(-2px);
+}
+
+.service-card__body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.service-card__title {
+  transition: transform 0.35s ease;
+}
+.service-card:hover .service-card__title {
+  transform: translateY(-1px);
+}
+
+.service-card__arrow {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  background: rgba(17, 17, 17, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate(3px, 3px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s ease,
+    background 0.3s ease;
+}
+.service-card:hover .service-card__arrow {
+  opacity: 0.85;
+  transform: translate(0, 0);
+  background: rgba(17, 17, 17, 0.09);
+}
+.service-card__arrow svg {
+  transition: transform 0.35s ease;
+}
+.service-card:hover .service-card__arrow svg {
+  transform: rotate(-35deg);
+}

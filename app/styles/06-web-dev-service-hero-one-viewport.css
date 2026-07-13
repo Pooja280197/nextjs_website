@@ -1,0 +1,102 @@
+/* ─── Web dev service hero — one viewport ─── */
+.webdev-hero {
+  height: 100svh;
+  max-height: 100svh;
+  padding-top: 5.25rem;
+  padding-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.webdev-hero__img {
+  display: block;
+}
+
+.webdev-hero__base {
+  position: absolute;
+  inset: 0;
+  background: #0b1220;
+}
+
+.webdev-hero__img-panel {
+  position: absolute;
+  inset: 0;
+  opacity: 0.46;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    transparent 34%,
+    rgba(0, 0, 0, 0.35) 48%,
+    rgba(0, 0, 0, 0.85) 62%,
+    #000 78%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    transparent 34%,
+    rgba(0, 0, 0, 0.35) 48%,
+    rgba(0, 0, 0, 0.85) 62%,
+    #000 78%,
+    #000 100%
+  );
+}
+
+.webdev-hero__img-panel-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    #0b1220 0%,
+    rgba(11, 18, 32, 0.92) 28%,
+    rgba(11, 18, 32, 0.35) 52%,
+    rgba(11, 18, 32, 0.08) 78%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.webdev-hero__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Dark overlay — strong left for text, right image stays soft/faded */
+.webdev-hero__overlay--dark {
+  background: linear-gradient(
+    to right,
+    rgba(11, 18, 32, 0.55) 0%,
+    rgba(11, 18, 32, 0.28) 38%,
+    rgba(11, 18, 32, 0.08) 62%,
+    transparent 88%
+  );
+}
+
+@media (max-width: 767px) {
+  .webdev-hero__img-panel {
+    opacity: 0.32;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.45) 42%,
+      #000 72%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.45) 42%,
+      #000 72%
+    );
+  }
+
+  .webdev-hero__overlay--dark {
+    background: linear-gradient(
+      to bottom,
+      rgba(11, 18, 32, 0.78) 0%,
+      rgba(11, 18, 32, 0.62) 55%,
+      rgba(11, 18, 32, 0.45) 100%
+    );
+  }
+}

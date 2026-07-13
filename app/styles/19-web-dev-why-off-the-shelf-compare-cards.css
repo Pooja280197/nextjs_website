@@ -1,0 +1,28 @@
+/* ─── Web dev — why off-the-shelf compare cards ─── */
+.webdev-scroll-row {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.5rem;
+  scrollbar-width: none;
+}
+.webdev-scroll-row::-webkit-scrollbar {
+  display: none;
+}
+.webdev-scroll-card {
+  flex: 0 0 min(85vw, 320px);
+  scroll-snap-align: start;
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease;
+}
+.webdev-scroll-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -16px rgba(27, 29, 30, 0.15);
+}

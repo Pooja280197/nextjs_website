@@ -1,0 +1,386 @@
+/* ─── Smart Factory problem section ─── */
+.sf-problem {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 45%, #f1f5f9 100%);
+}
+
+.sf-problem__head {
+  max-width: 46rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.sf-problem__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+  padding: 0.38rem 0.9rem;
+  border: 1px solid rgba(220, 38, 38, 0.18);
+  border-radius: 999px;
+  background: rgba(254, 242, 242, 0.9);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #b91c1c;
+}
+
+.sf-problem__eyebrow::before {
+  content: '';
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.16);
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+.sf-problem__eyebrow--engagement {
+  border-color: rgba(37, 99, 235, 0.18);
+  background: rgba(239, 246, 255, 0.9);
+  color: #1d4ed8;
+}
+
+.sf-problem__eyebrow--engagement::before {
+  background: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.16);
+}
+
+.sf-problem__title {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+}
+
+.sf-problem__diagram {
+  margin-top: 2.5rem;
+}
+
+.sf-problem__diagram-inner {
+  position: relative;
+  min-height: clamp(16rem, 34vw, 20rem);
+  padding: 1.35rem 1rem 1rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 1.35rem;
+  background: #ffffff;
+  box-shadow: 0 24px 48px -32px rgba(15, 23, 42, 0.22);
+  overflow: hidden;
+}
+
+.sf-problem__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 72%;
+  pointer-events: none;
+}
+
+.sf-problem__line {
+  fill: none;
+  stroke: rgba(239, 68, 68, 0.45);
+  stroke-width: 2;
+  stroke-dasharray: 8 10;
+  stroke-linecap: round;
+  animation: sf-problem-line-dash 2.8s linear infinite;
+}
+
+.sf-problem__line--b {
+  animation-delay: 0.4s;
+}
+
+.sf-problem__line--c {
+  animation-delay: 0.8s;
+}
+
+@keyframes sf-problem-line-dash {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.sf-problem__node {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 6.5rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 30px -22px rgba(15, 23, 42, 0.35);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+}
+
+.sf-problem__node:hover {
+  transform: translateY(-3px);
+  border-color: rgba(249, 115, 22, 0.24);
+}
+
+.sf-problem__node--center {
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 8.5rem;
+  border-color: rgba(239, 68, 68, 0.22);
+  background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
+}
+
+.sf-problem__node--center:hover {
+  transform: translate(-50%, calc(-50% - 3px));
+}
+
+.sf-problem__node--tl {
+  top: 8%;
+  left: 8%;
+}
+
+.sf-problem__node--tr {
+  top: 8%;
+  right: 8%;
+}
+
+.sf-problem__node--bc {
+  bottom: 24%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.sf-problem__node--bc:hover {
+  transform: translateX(-50%) translateY(-3px);
+}
+
+.sf-problem__node-pulse {
+  position: absolute;
+  inset: -0.35rem;
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  border-radius: 1.15rem;
+  animation: sf-problem-pulse-ring 2.4s ease-out infinite;
+}
+
+@keyframes sf-problem-pulse-ring {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.75;
+  }
+  70%,
+  100% {
+    transform: scale(1.08);
+    opacity: 0;
+  }
+}
+
+.sf-problem__node-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.7rem;
+  background: #f8fafc;
+  color: #64748b;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+.sf-problem__node-icon--center {
+  background: rgba(254, 242, 242, 0.95);
+  color: #dc2626;
+  box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.14);
+}
+
+.sf-problem__node-label {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #334155;
+}
+
+.sf-problem__node-status {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #dc2626;
+}
+
+.sf-problem__metrics {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.sf-problem__metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.sf-problem__metric--bad {
+  border-color: rgba(239, 68, 68, 0.14);
+  background: rgba(254, 242, 242, 0.72);
+}
+
+.sf-problem__metric-label {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.sf-problem__metric-value {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+.sf-problem__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .sf-problem__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+.sf-problem__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-height: 100%;
+  padding: 1.15rem 1.15rem 1.25rem;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 16px 36px -28px rgba(15, 23, 42, 0.28);
+  overflow: hidden;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.sf-problem__item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(249, 115, 22, 0.22);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 22px 42px -24px rgba(15, 23, 42, 0.32);
+}
+
+.sf-problem__item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sf-problem__item-step {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #f97316;
+}
+
+.sf-problem__item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+  color: #ea580c;
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.18);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sf-problem__item:hover .sf-problem__item-icon {
+  transform: scale(1.06) rotate(-4deg);
+}
+
+.sf-problem__item-text {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #334155;
+}
+
+.sf-problem__item-line {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #f97316, #fb923c);
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sf-problem__item:hover .sf-problem__item-line {
+  width: 100%;
+}
+
+@media (max-width: 899px) {
+  .sf-problem__diagram-inner {
+    min-height: 22rem;
+    padding-bottom: 7.5rem;
+  }
+
+  .sf-problem__node--tl {
+    left: 4%;
+  }
+
+  .sf-problem__node--tr {
+    right: 4%;
+  }
+
+  .sf-problem__node--center {
+    top: 42%;
+  }
+
+  .sf-problem__node--bc {
+    bottom: 30%;
+  }
+
+  .sf-problem__metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-problem__line,
+  .sf-problem__node-pulse {
+    animation: none;
+  }
+}

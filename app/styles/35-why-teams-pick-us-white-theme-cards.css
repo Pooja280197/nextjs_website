@@ -1,0 +1,244 @@
+/* ─── Why teams pick us (white theme cards) ─── */
+.why-pick {
+  position: relative;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.why-pick::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 0% 0%, rgba(37, 99, 235, 0.04), transparent 55%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(249, 115, 22, 0.04), transparent 50%);
+  pointer-events: none;
+}
+
+.why-pick__eyebrow {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #2563eb;
+}
+
+.why-pick__title {
+  color: #111111;
+}
+
+.why-pick__subtitle {
+  margin-top: 1rem;
+  max-width: 38rem;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #555555;
+}
+
+.why-pick__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .why-pick__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .why-pick__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+}
+
+.why-pick__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-height: 100%;
+  padding: 1.45rem 1.35rem 1.5rem;
+  border-radius: 1.1rem;
+  background: #ffffff;
+  border: 1px solid #eceef1;
+  box-shadow: 0 6px 24px -14px rgba(27, 29, 30, 0.14);
+  overflow: hidden;
+  cursor: default;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.why-pick__card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--pick-accent, #2563eb);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.why-pick__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--pick-bg, #eff6ff) 65%, #ffffff) 0%,
+    #ffffff 55%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.why-pick__shine {
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.75) 50%,
+    transparent 80%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+}
+
+.why-pick__card:hover {
+  transform: translateY(-8px);
+  border-color: color-mix(in srgb, var(--pick-accent, #2563eb) 32%, #eceef1);
+  box-shadow:
+    0 22px 44px -20px color-mix(in srgb, var(--pick-accent, #2563eb) 38%, transparent),
+    0 10px 24px -12px rgba(27, 29, 30, 0.1);
+}
+
+.why-pick__card:hover::before {
+  transform: scaleX(1);
+}
+
+.why-pick__card:hover::after {
+  opacity: 1;
+}
+
+.why-pick__card:hover .why-pick__shine {
+  animation: whyPickShine 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.why-pick__icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 0.85rem;
+  color: var(--pick-accent, #2563eb);
+  background: linear-gradient(145deg, var(--pick-bg, #eff6ff) 0%, var(--pick-bg-mid, #bfdbfe) 100%);
+  border: 1px solid color-mix(in srgb, var(--pick-accent, #2563eb) 18%, transparent);
+  box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--pick-accent, #2563eb) 50%, transparent);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+.why-pick__card:hover .why-pick__icon {
+  transform: scale(1.1) rotate(-4deg);
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--pick-accent, #2563eb) 55%, transparent);
+}
+
+.why-pick__card-title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: Inter, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #111111;
+  letter-spacing: -0.01em;
+  transition: color 0.25s ease;
+}
+
+.why-pick__card:hover .why-pick__card-title {
+  color: color-mix(in srgb, var(--pick-accent, #2563eb) 72%, #111111);
+}
+
+.why-pick__card-desc {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  flex: 1;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: #5b6472;
+}
+
+.why-pick__arrow {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  margin-top: 0.15rem;
+  border-radius: 999px;
+  color: var(--pick-accent, #2563eb);
+  background: color-mix(in srgb, var(--pick-bg, #eff6ff) 70%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--pick-accent, #2563eb) 16%, transparent);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s ease;
+}
+
+.why-pick__card:hover .why-pick__arrow {
+  opacity: 1;
+  transform: translateX(0);
+  background: var(--pick-accent, #2563eb);
+  color: #ffffff;
+}
+
+@keyframes whyPickShine {
+  0% { left: -120%; opacity: 0; }
+  15% { opacity: 1; }
+  100% { left: 140%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-pick__card:hover {
+    transform: none;
+  }
+
+  .why-pick__card:hover .why-pick__icon,
+  .why-pick__card:hover .why-pick__arrow {
+    transform: none;
+  }
+
+  .why-pick__card:hover .why-pick__shine {
+    animation: none;
+  }
+}

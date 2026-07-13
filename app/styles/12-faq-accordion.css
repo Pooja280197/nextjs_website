@@ -1,0 +1,93 @@
+/* ─── FAQ accordion ─── */
+.faq-item {
+  position: relative;
+  z-index: 1;
+  background: #f5f5f5;
+  border: 1px solid #ebebeb;
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.faq-item--open {
+  background: #ffffff;
+  border: 1.5px solid rgba(249, 115, 22, 0.38);
+  box-shadow:
+    0 0 0 1px rgba(74, 144, 226, 0.1),
+    0 6px 22px -10px rgba(27, 29, 30, 0.12);
+}
+.faq-item--open::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #f97316 0%, #4a90e2 100%);
+  z-index: 2;
+}
+.faq-item--open .faq-trigger:hover {
+  background: transparent;
+}
+.faq-item--open .faq-question {
+  color: #1b1d1e;
+}
+.faq-item--open .faq-chevron--open {
+  color: #f97316;
+}
+.faq-item--open .faq-panel {
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+}
+.faq-item--open .faq-panel__inner {
+  padding-top: 0.35rem;
+}
+.faq-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  text-align: left;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.faq-trigger:hover {
+  background: rgba(0, 0, 0, 0.025);
+}
+.faq-question {
+  flex: 1;
+  color: #111;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+.faq-chevron {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), color 0.25s ease;
+}
+.faq-chevron--open {
+  transform: rotate(180deg);
+  color: #555;
+}
+.faq-panel {
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.faq-panel__inner {
+  padding: 0 1.5rem 1.35rem;
+}
+.faq-answer {
+  margin: 0;
+  color: #666;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
